@@ -5,6 +5,8 @@
 <p align="center">Building responsive, practical web applications with Laravel and JavaScript.</p>
 
 <p align="center">
+  <a href="https://rapsssukyy.github.io/RapssSukyy/"><strong>Live portfolio</strong></a>
+  &nbsp;·&nbsp;
   <a href="https://github.com/RapssSukyy?tab=repositories"><strong>Browse repositories</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/RapssSukyy/mini-hadir-disini"><strong>Featured project</strong></a>
@@ -67,7 +69,7 @@ A responsive attendance management application for small businesses and communit
 | Project | Focus |
 | :--- | :--- |
 | [belajar-laravel](https://github.com/RapssSukyy/belajar-laravel) | Building Laravel fundamentals |
-| [ujian-java-script](https://github.com/RapssSukyy/ujian-java-script) | Calculator and date exercises using JavaScript · [CI tests](https://github.com/RapssSukyy/ujian-java-script/actions/workflows/javascript-tests.yml) |
+| [ujian-java-script](https://github.com/RapssSukyy/ujian-java-script) | Calculator and date exercises using JavaScript · [Live demos](https://rapsssukyy.github.io/RapssSukyy/#demos) · [CI tests](https://github.com/RapssSukyy/ujian-java-script/actions/workflows/javascript-tests.yml) |
 
 ## GitHub stats
 
