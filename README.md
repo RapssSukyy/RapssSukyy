@@ -52,9 +52,17 @@ A responsive attendance management application for small businesses and communit
 
 <a href="https://github.com/RapssSukyy/mini-hadir-disini"><img alt="View project, code and documentation" src="https://img.shields.io/badge/View_project-0F172A?style=for-the-badge&logo=github&logoColor=white" /></a>
 
+## Personal web projects
+
+| Project | Description | Stack |
+| :--- | :--- | :--- |
+| [ULTAH-ADEK](https://github.com/RapssSukyy/ULTAH-ADEK) | Interactive birthday-themed webpage | HTML · CSS · JavaScript |
+| [National Girlfriend Day](https://github.com/RapssSukyy/national-girlfriend-day) | Themed website with interactive elements and audio | HTML · CSS · JavaScript |
+| [The Little Gift of September](https://github.com/RapssSukyy/the-little-gift-of-september) | Gift-themed interactive website | HTML · CSS · JavaScript |
+
 ## Learning projects
 
 | Project | Focus |
 | :--- | :--- |
 | [belajar-laravel](https://github.com/RapssSukyy/belajar-laravel) | Building Laravel fundamentals |
-| [ujian-java-script](https://github.com/RapssSukyy/ujian-java-script) | JavaScript coursework |
+| [ujian-java-script](https://github.com/RapssSukyy/ujian-java-script) | Calculator and date exercises using JavaScript |
