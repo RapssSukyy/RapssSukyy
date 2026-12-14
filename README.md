@@ -38,6 +38,8 @@ I'm a software engineering student who enjoys turning everyday problems into use
 
 ### Mini Hadir diSini
 
+[![Laravel tests](https://github.com/RapssSukyy/mini-hadir-disini/actions/workflows/laravel-tests.yml/badge.svg)](https://github.com/RapssSukyy/mini-hadir-disini/actions/workflows/laravel-tests.yml)
+
 A responsive attendance management application for small businesses and communities.
 
 <p align="center">
@@ -65,7 +67,7 @@ A responsive attendance management application for small businesses and communit
 | Project | Focus |
 | :--- | :--- |
 | [belajar-laravel](https://github.com/RapssSukyy/belajar-laravel) | Building Laravel fundamentals |
-| [ujian-java-script](https://github.com/RapssSukyy/ujian-java-script) | Calculator and date exercises using JavaScript |
+| [ujian-java-script](https://github.com/RapssSukyy/ujian-java-script) | Calculator and date exercises using JavaScript · [CI tests](https://github.com/RapssSukyy/ujian-java-script/actions/workflows/javascript-tests.yml) |
 
 ## GitHub stats
 
