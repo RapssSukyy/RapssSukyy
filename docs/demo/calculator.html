@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b101c">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>Calculator — Raffa's Portfolio</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="calculator.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="container nav"><a href="../" class="brand"><span class="mark">R<span>.</span></span><span>Raffa<span class="muted"> / portfolio</span></span></a><a class="button button-small secondary github" href="https://github.com/RapssSukyy/ujian-java-script">Original source ↗</a></div></header>
+  <main class="container demo-main">
+    <a class="back-link" href="../#demos">← Back to demos</a>
+    <p class="eyebrow">JavaScript exercise</p>
+    <h1>Calculator</h1>
+    <p class="intro">Enter two numbers, then choose multiplication or division.</p>
+    <form class="exercise" id="calculator">
+      <div class="field-grid">
+        <div class="field"><label for="number1">First number</label><input id="number1" name="number1" type="number" step="any" value="12" required></div>
+        <div class="field"><label for="number2">Second number</label><input id="number2" name="number2" type="number" step="any" value="3" required></div>
+      </div>
+      <div class="exercise-actions"><button class="button primary" type="submit" name="operation" value="multiply">Multiply ×</button><button class="button secondary" type="submit" name="operation" value="divide">Divide ÷</button></div>
+      <div class="result-panel"><p class="label">Result</p><output id="result" for="number1 number2" aria-live="polite">Choose an operation.</output></div>
+    </form>
+    <p class="fine-print">Adapted from the <a href="https://github.com/RapssSukyy/ujian-java-script/blob/main/kalkulator.js">original coursework</a> with a responsive interface, explicit event handling and input validation.</p>
+  </main>
+  <footer class="container footer"><p>JavaScript learning project</p><a class="text-link" href="date-difference.html">Try date difference →</a></footer>
+</body>
+</html>

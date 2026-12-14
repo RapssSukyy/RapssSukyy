@@ -1,0 +1,41 @@
+name: Portfolio tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'tests/portfolio-*'
+      - '.github/workflows/portfolio-tests.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'tests/portfolio-*'
+      - '.github/workflows/portfolio-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Demo logic & browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate JavaScript
+        run: |
+          node --check docs/demo/calculator.js
+          node --check docs/demo/date-difference.js
+          node --test tests/portfolio-demo.mjs
+      - name: Install pinned Playwright test dependency
+        run: npm install --prefix "$RUNNER_TEMP/portfolio-test" --no-save --package-lock=false --ignore-scripts playwright@1.66.0
+      - name: Test desktop, tablet and mobile viewport sizes in Chrome
+        run: |
+          google-chrome --version
+          NODE_PATH="$RUNNER_TEMP/portfolio-test/node_modules" node tests/portfolio-browser.cjs
