@@ -38,4 +38,11 @@ jobs:
       - name: Test desktop, tablet and mobile viewport sizes in Chrome
         run: |
           google-chrome --version
-          NODE_PATH="$RUNNER_TEMP/portfolio-test/node_modules" node tests/portfolio-browser.cjs
+          PORTFOLIO_PREVIEW_DIR="$RUNNER_TEMP/portfolio-previews" NODE_PATH="$RUNNER_TEMP/portfolio-test/node_modules" node tests/portfolio-browser.cjs
+      - name: Save desktop and mobile visual previews
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: portfolio-visual-previews
+          path: ${{ runner.temp }}/portfolio-previews
+          retention-days: 3
+          if-no-files-found: error

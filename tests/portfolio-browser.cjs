@@ -6,7 +6,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const root = path.resolve(__dirname, '../docs');
-const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.webp':'image/webp' };
+const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.webp':'image/webp', '.woff2':'font/woff2' };
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
   if (pathname === '/favicon.ico') { res.writeHead(204).end(); return; }
@@ -33,7 +33,13 @@ async function main() {
       await page.goto(base + '/', {waitUntil:'networkidle'});
       await overflow();
       assert.equal(await page.locator('.project-grid article').count(),6);
-      assert.ok(await page.locator('img').evaluate(img=>img.complete && img.naturalWidth>0));
+      assert.equal(await page.locator('img').count(),2);
+      assert.ok(await page.locator('img').evaluateAll(images=>images.every(img=>img.complete && img.naturalWidth>0)));
+      assert.ok(await page.evaluate(async()=>{await document.fonts.ready; return document.fonts.check('700 16px "Plus Jakarta Sans"');}));
+      if (process.env.PORTFOLIO_PREVIEW_DIR && [1440,390].includes(width)) {
+        fs.mkdirSync(process.env.PORTFOLIO_PREVIEW_DIR,{recursive:true});
+        await page.screenshot({path:path.join(process.env.PORTFOLIO_PREVIEW_DIR,'portfolio-'+width+'.png'),fullPage:true});
+      }
       await page.keyboard.press('Tab');
       assert.equal(await page.locator(':focus').getAttribute('class'),'skip-link');
       await page.getByRole('link',{name:'Open demo'}).first().click();
