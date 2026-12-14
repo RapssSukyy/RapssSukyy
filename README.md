@@ -66,3 +66,11 @@ A responsive attendance management application for small businesses and communit
 | :--- | :--- |
 | [belajar-laravel](https://github.com/RapssSukyy/belajar-laravel) | Building Laravel fundamentals |
 | [ujian-java-script](https://github.com/RapssSukyy/ujian-java-script) | Calculator and date exercises using JavaScript |
+
+## GitHub stats
+
+<p align="center">
+  <img src="./assets/profile-stats.svg" alt="Public project statistics and primary-language distribution" width="100%" />
+</p>
+
+<sub>Public projects only. Counts use GitHub's primary language for each repository, not lines of code. Scheduled weekly refresh.</sub>
