@@ -3,14 +3,15 @@ const assert = require('node:assert/strict');
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium } = require('playwright');
+const { chromium } = require(process.env.PORTFOLIO_PLAYWRIGHT || 'playwright');
 
 const root = path.resolve(__dirname, '../docs');
-const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.webp':'image/webp', '.woff2':'font/woff2' };
+const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.webp':'image/webp', '.woff2':'font/woff2', '.json':'application/json' };
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
   if (pathname === '/favicon.ico') { res.writeHead(204).end(); return; }
-  let file = path.resolve(root, '.' + pathname);
+  if (!pathname.startsWith('/RapssSukyy/')) { res.writeHead(404).end(); return; }
+  let file = path.resolve(root, '.' + pathname.slice('/RapssSukyy'.length));
   if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file,'index.html');
   if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404).end(); return; }
@@ -20,11 +21,11 @@ const server = http.createServer((req, res) => {
 
 async function main() {
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
-  const base = 'http://127.0.0.1:' + server.address().port;
+  const base = 'http://127.0.0.1:' + server.address().port + '/RapssSukyy';
   let browser;
   try {
     browser = await chromium.launch({ channel: 'chrome', headless: true });
-    for (const [width,height] of [[1440,1000],[768,1024],[390,844],[320,720]]) {
+    for (const [width,height] of [[1440,1000],[1920,1080],[1024,768],[768,1024],[390,844],[320,720]]) {
       const page = await browser.newPage({ viewport:{width,height}, deviceScaleFactor:1 });
       const errors=[];
       page.on('pageerror',error=>errors.push(String(error)));
@@ -32,19 +33,42 @@ async function main() {
       const overflow = async () => assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), 'Horizontal overflow at '+width+' on '+page.url());
       await page.goto(base + '/', {waitUntil:'networkidle'});
       await overflow();
-      assert.equal(await page.locator('.project-grid article').count(),6);
-      assert.equal(await page.locator('img').count(),2);
-      assert.ok(await page.locator('img').evaluateAll(images=>images.every(img=>img.complete && img.naturalWidth>0)));
-      assert.ok(await page.evaluate(async()=>{await document.fonts.ready; return document.fonts.check('700 16px "Plus Jakarta Sans"');}));
+      assert.equal(await page.locator('.project').count(),5);
+      assert.equal(await page.locator('h1').count(),1);
+      await page.locator('#activity-list li').first().waitFor();
+      await page.waitForFunction(()=>document.querySelectorAll('#activity-list li').length===3);
+      await page.locator('.screenshot-button').first().scrollIntoViewIfNeeded();
+      await page.locator('.screenshot-button').last().scrollIntoViewIfNeeded();
+      await page.waitForFunction(()=>[...document.querySelectorAll('main img')].every(img=>img.complete&&img.naturalWidth>0));
+      assert.ok(await page.evaluate(async()=>{await document.fonts.ready;return document.fonts.check('700 16px Bricolage')&&document.fonts.check('600 16px Jakarta')}));
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       if (process.env.PORTFOLIO_PREVIEW_DIR && [1440,390].includes(width)) {
         fs.mkdirSync(process.env.PORTFOLIO_PREVIEW_DIR,{recursive:true});
-        await page.screenshot({path:path.join(process.env.PORTFOLIO_PREVIEW_DIR,'portfolio-'+width+'.png'),fullPage:true});
+        await page.screenshot({path:path.join(process.env.PORTFOLIO_PREVIEW_DIR,'portfolio-'+width+'.png'),fullPage:true,animations:'disabled'});
       }
       await page.keyboard.press('Tab');
-      assert.equal(await page.locator(':focus').getAttribute('class'),'skip-link');
-      await page.getByRole('link',{name:'Open demo'}).first().click();
+      assert.equal(await page.locator(':focus').getAttribute('class'),'skip');
+      if(width<=680){await page.getByRole('button',{name:'Menu'}).click();assert.equal(await page.locator('.menu').getAttribute('aria-expanded'),'true');await page.keyboard.press('Escape');assert.equal(await page.locator('.menu').getAttribute('aria-expanded'),'false');}
+      await page.locator('.screenshot-button').first().click();
+      assert.equal(await page.locator('#image-dialog').evaluate(d=>d.open),true);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator(':focus').getAttribute('data-image'),'desktop');
+      assert.equal(await page.locator('#demo-frame').getAttribute('src'),null);
+      await page.getByRole('link',{name:'Open calculator',exact:true}).click();
+      assert.equal(await page.locator('#demo-dialog').evaluate(d=>d.open),true);
+      const embed=page.frameLocator('#demo-frame');
+      await embed.getByRole('button',{name:'Multiply'}).click();
+      assert.equal(await embed.locator('#result').innerText(),'36');
+      await page.locator('#demo-dialog button').click();
+      await page.waitForFunction(()=>!document.querySelector('#demo-frame').hasAttribute('src'));
+      assert.equal(await page.locator('#demo-frame').getAttribute('src'),null);
+      await page.getByRole('link',{name:'Open date demo'}).click();
+      await embed.getByRole('button',{name:'Calculate days'}).click();
+      assert.equal(await embed.locator('#result').innerText(),'Pair 1: 5 days\nPair 2: 2 days');
+      await page.locator('#demo-dialog button').click();
+      await page.waitForFunction(()=>!document.querySelector('#demo-frame').hasAttribute('src'));
+      await page.goto(base+'/demo/calculator.html');
       await overflow();
-      assert.ok(page.url().endsWith('calculator.html'));
       await page.getByRole('button',{name:'Multiply'}).click();
       assert.equal(await page.locator('#result').innerText(),'36');
       await page.getByRole('button',{name:'Divide'}).click();

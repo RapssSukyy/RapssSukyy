@@ -1,131 +1,40 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Raffa's software engineering portfolio, featuring a Laravel attendance application, JavaScript exercises and personal web projects.">
-  <meta name="theme-color" content="#edf2ff">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
-  <title>Raffa — Web Development Portfolio</title>
-  <link rel="preload" href="assets/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F6F3EC">
+<meta name="description" content="Raffa, a software engineering student building web applications with Laravel and JavaScript. Explore real projects and interactive demos.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' https://raw.githubusercontent.com; frame-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Raffa | Web Developer</title>
+<link rel="stylesheet" href="assets/portfolio.css">
+
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container nav">
-      <a href="./" class="brand" aria-label="Raffa, home">raffa<span>.</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#projects">Work</a>
-        <a href="#demos">Demos</a>
-        <a href="#stack">Technologies</a>
-      </nav>
-      <a class="github-link" href="https://github.com/RapssSukyy">@RapssSukyy <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="shell nav"><a class="brand" href="#main">Raffa</a><button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" class="navigation" aria-label="Main navigation"><a href="#about">About</a><a href="#work">Work</a><a href="#demos">Demos</a><a href="#contact">Contact</a></nav><a class="link quiet" aria-label="Raffa's GitHub profile" href="https://github.com/RapssSukyy">GitHub</a></div></header>
+<main id="main">
+<section class="shell hero" aria-labelledby="hero-heading"><div class="intro"><h1 id="hero-heading">Raffa</h1><div class="role">Web developer</div><p class="hero-copy">I build web applications with Laravel and JavaScript. Currently learning software engineering, one project at a time.</p><a class="btn" href="#work">Explore my work</a></div><figure class="portrait"><img fetchpriority="high" src="assets/portrait.webp" width="850" height="1062" alt="Raffa in a black shirt against a warm studio background"></figure></section>
+<section id="about" class="shell about"><h2>About me</h2><div><p class="lead">I'm a software engineering student who enjoys turning ideas into useful web applications.</p><p class="quiet">I work with Laravel, JavaScript, and relational databases. My projects range from classroom exercises to an attendance system with member management and Excel reporting.</p><p class="quiet">I value clear interfaces, working features, and code that can be tested.</p></div></section>
+<section id="work" class="teal featured"><div class="shell"><div class="feature-head"><div><p class="feature-kicker">Featured project</p><h2>Mini Hadir diSini</h2></div><div><p class="tagline">An attendance management system</p><p>Manage members, check-in and check-out, filter records by date, and export reports. Built with Laravel, Blade, and MariaDB.</p></div></div>
+<div class="media"><button class="screenshot-button" data-image="desktop" aria-label="Enlarge desktop attendance screenshot"><img loading="lazy" src="assets/dashboard.webp" alt="Actual desktop attendance dashboard showing fictional demo data" width="964" height="900"></button><button class="screenshot-button phone" data-image="mobile" aria-label="Enlarge mobile attendance screenshot"><img loading="lazy" src="assets/mobile.webp" width="390" height="844" alt="Actual mobile attendance dashboard showing fictional demo data"></button></div>
+<div class="media-note"><p>Project screenshots use fictional demo data. Select an image to enlarge it.</p><div class="feature-actions"><a class="btn" href="https://github.com/RapssSukyy/mini-hadir-disini">View repository</a><a class="link" href="https://github.com/RapssSukyy/mini-hadir-disini/actions/workflows/laravel-tests.yml">Test results</a></div></div></div></section>
+<section class="shell section projects" aria-labelledby="projects-heading"><div class="work-head"><h2 id="projects-heading">More of my work</h2><p>Coursework, practice, and personal web projects.</p></div>
+<ul class="project-list">
+<li class="project"><div><h3>JavaScript Exercises</h3><p class="tech">HTML · JavaScript</p></div><p>Two interactive exercises for numerical operations and date differences.</p><a class="link" href="#demos">View demos</a></li>
+<li class="project"><div><h3>belajar-laravel</h3><p class="tech">Laravel · PHP</p></div><p>Practice with Laravel routing, Blade layouts, and foundational web pages.</p><a class="link" href="https://github.com/RapssSukyy/belajar-laravel">Repository</a></li>
+<li class="project"><div><h3>ULTAH-ADEK</h3><p class="tech">HTML · CSS · JavaScript</p></div><p>A birthday-themed website with an animated gift reveal and confetti.</p><a class="link" href="https://github.com/RapssSukyy/ULTAH-ADEK">Repository</a></li>
+<li class="project"><div><h3>National Girlfriend Day</h3><p class="tech">HTML · CSS · JavaScript</p></div><p>A themed interactive site with animations, a photo gallery, and minigames.</p><a class="link" href="https://github.com/RapssSukyy/national-girlfriend-day">Repository</a></li>
+<li class="project"><div><h3>The Little Gift of September</h3><p class="tech">HTML · CSS · JavaScript</p></div><p>A gift-themed website exploring typewriter effects and interactive modals.</p><a class="link" href="https://github.com/RapssSukyy/the-little-gift-of-september">Repository</a></li>
+</ul><a class="link source-link" href="https://github.com/RapssSukyy/ujian-java-script">JavaScript exercise source</a></section>
+<section id="demos" class="shell section demos"><div class="demo-head"><h2>Try it yourself</h2><p>These browser-ready demos are adapted from my JavaScript coursework.</p></div><div class="demo-area"><article class="demo-item"><h3>Calculator</h3><div class="demo-example">12 ÷ 3 = 4</div><p>Multiply or divide two numbers.</p><a class="btn" data-demo="calculator" href="demo/calculator.html">Open calculator</a></article><article class="demo-item"><h3>Date difference</h3><div class="demo-example">1 Dec – 6 Dec = 5 days</div><p>Compare two pairs of dates.</p><a class="btn" data-demo="date-difference" href="demo/date-difference.html">Open date demo</a></article></div><p class="demo-caveat">Try the exercises in a preview or open the full demo. The attendance system above is a project showcase, not a running Laravel deployment.</p></section>
+<section class="shell section stack" id="stack"><div class="stack-head"><h2>What I work with</h2></div><div class="stack-grid"><article class="stack-group"><h3>Frontend</h3><ul class="skills"><li>HTML, CSS, JavaScript</li><li>Tailwind CSS, Alpine.js</li></ul></article><article class="stack-group"><h3>Backend</h3><ul class="skills"><li>PHP, Laravel</li><li>Blade</li></ul></article><article class="stack-group"><h3>Data &amp; workflow</h3><ul class="skills"><li>MySQL, MariaDB</li><li>Git, GitHub Actions</li></ul></article></div></section>
+<section class="shell activity" id="activity"><div class="activity-copy"><h2>On GitHub</h2><p>Follow my public repositories, source code, and contribution history on GitHub.</p><a class="link" href="https://github.com/RapssSukyy">View public activity</a></div><div class="activity-evidence"><div class="count">6</div><p><strong>Public projects showcased here</strong></p><small>Latest public repository updates</small><ul id="activity-list" class="activity-list"><li>View the public profile for recent updates.</li></ul><small id="activity-status" role="status">Loading cached activity…</small></div></section>
+<section id="contact" class="contact"><div class="shell contact-grid"><div><h2>Let's connect</h2><p>Find my code and public profile on GitHub.</p></div><a class="btn" href="https://github.com/RapssSukyy">GitHub · RapssSukyy</a></div></section>
+</main>
+<footer class="shell foot"><p>Raffa · Web developer</p><a class="link" href="#main">Back to top</a></footer>
+<dialog id="image-dialog" aria-labelledby="image-title"><div class="modal-head"><h3 id="image-title">Attendance screenshot</h3><button class="close" aria-label="Close screenshot">Close</button></div><img class="full-image" alt="Enlarged actual attendance screenshot"></dialog>
+<dialog id="demo-dialog" aria-labelledby="demo-title"><div class="modal-head"><h3 id="demo-title">Live demo</h3><button type="button" class="close" aria-label="Close demo">Close</button></div><a id="standalone-demo" class="link" href="demo/calculator.html">Open standalone demo</a><iframe title="Interactive coursework preview" id="demo-frame"></iframe></dialog>
+<script type="module" src="assets/portfolio.js"></script>
 
-  <main id="main" class="container">
-    <section class="intro-section" aria-labelledby="hero-title">
-      <div class="intro-title">
-        <h1 id="hero-title">Hi, I’m Raffa<span>.</span></h1>
-        <p>Software engineering student &amp; web developer.</p>
-      </div>
-      <div class="intro-description">
-        <p>I’m learning Laravel and JavaScript by building useful web applications. Here’s what I’ve made so far, including the code, tests, and a few things you can try.</p>
-        <div class="actions"><a class="button primary" href="#projects">View my work</a><a class="text-link" href="#demos">Try the demos</a></div>
-      </div>
-    </section>
-
-    <section class="work-section" id="projects" aria-label="Selected work">
-      <div class="project-grid">
-        <article class="featured">
-          <div class="featured-copy">
-            <p class="featured-kicker">Featured project</p>
-            <h2>Mini Hadir<br>diSini</h2>
-            <p class="featured-desc">A daily attendance system I built for small businesses and communities.</p>
-            <p class="feature-summary">Manage members, record check-in and check-out, filter attendance by date, and export Excel reports.</p>
-            <ul class="featured-stack" aria-label="Technologies"><li>Laravel 12</li><li>Blade</li><li>MariaDB</li></ul>
-            <div class="featured-links">
-              <a class="button white-button" href="https://github.com/RapssSukyy/mini-hadir-disini">View repository <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/RapssSukyy/mini-hadir-disini/actions/workflows/laravel-tests.yml">Test results</a>
-            </div>
-            <p class="featured-note">Desktop and mobile screenshots use fictional demo data.</p>
-          </div>
-          <div class="device-stage">
-            <a class="desktop-device" href="https://github.com/RapssSukyy/mini-hadir-disini/blob/main/docs/screenshots/desktop-absensi.png" aria-label="Open full desktop attendance screenshot">
-              <img src="assets/attendance-dashboard.webp" width="964" height="900" alt="Mini Hadir diSini desktop dashboard with fictional members and attendance status" fetchpriority="high">
-            </a>
-            <a class="mobile-device" href="https://github.com/RapssSukyy/mini-hadir-disini/blob/main/docs/screenshots/mobile-absensi.png" aria-label="Open full mobile attendance screenshot">
-              <img src="assets/attendance-mobile.webp" width="390" height="844" alt="Mini Hadir diSini mobile dashboard with fictional demo members">
-            </a>
-          </div>
-        </article>
-
-        <div class="section-heading index-heading">
-          <div><h2>More of my work</h2><p>Coursework, practice and personal web projects.</p></div>
-          <a class="text-link" href="https://github.com/RapssSukyy?tab=repositories">All repositories <span aria-hidden="true">↗</span></a>
-        </div>
-        <article class="work-row">
-          <div><p class="work-category">Coursework</p><h3><a href="https://github.com/RapssSukyy/ujian-java-script">JavaScript Exercises</a></h3></div>
-          <p>Two exercises demonstrating numerical operations, date differences, and DOM manipulation.</p>
-          <div class="row-meta"><p>HTML, JavaScript</p><a class="text-link" href="#demos">Live demos</a><a href="https://github.com/RapssSukyy/ujian-java-script/actions/workflows/javascript-tests.yml">Tests</a></div>
-        </article>
-        <article class="work-row">
-          <div><p class="work-category">Learning project</p><h3><a href="https://github.com/RapssSukyy/belajar-laravel">belajar-laravel</a></h3></div>
-          <p>Practice with Laravel routing, Blade layouts and foundational web pages.</p>
-          <div class="row-meta"><p>Laravel, PHP</p><a href="https://github.com/RapssSukyy/belajar-laravel">Repository</a></div>
-        </article>
-        <article class="work-row">
-          <div><p class="work-category">Personal project</p><h3><a href="https://github.com/RapssSukyy/ULTAH-ADEK">ULTAH-ADEK</a></h3></div>
-          <p>A birthday-themed site with an animated gift reveal and confetti.</p>
-          <div class="row-meta"><p>HTML, CSS, JavaScript</p><a href="https://github.com/RapssSukyy/ULTAH-ADEK">Repository</a></div>
-        </article>
-        <article class="work-row">
-          <div><p class="work-category">Personal project</p><h3><a href="https://github.com/RapssSukyy/national-girlfriend-day">National Girlfriend Day</a></h3></div>
-          <p>An interactive themed site with animations, a photo gallery and minigames.</p>
-          <div class="row-meta"><p>HTML, CSS, JavaScript</p><a href="https://github.com/RapssSukyy/national-girlfriend-day">Repository</a></div>
-        </article>
-        <article class="work-row">
-          <div><p class="work-category">Personal project</p><h3><a href="https://github.com/RapssSukyy/the-little-gift-of-september">The Little Gift of September</a></h3></div>
-          <p>A gift-themed website exploring typewriter effects, scroll animations and interactive modals.</p>
-          <div class="row-meta"><p>HTML, CSS, JavaScript</p><a href="https://github.com/RapssSukyy/the-little-gift-of-september">Repository</a></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="demo-section" id="demos" aria-labelledby="demos-title">
-      <div class="demo-intro">
-        <h2 id="demos-title">Try my JavaScript exercises.</h2>
-        <p>Two browser-ready versions of my coursework, with updated interfaces. These are learning exercises, not production utilities.</p>
-        <a class="text-link" href="https://github.com/RapssSukyy/ujian-java-script">Original source and tests</a>
-      </div>
-      <div class="demo-list">
-        <article class="demo-row">
-          <div class="exercise-graphic calculator-graphic" aria-hidden="true"><span>12 ÷ 3</span><strong>4</strong></div>
-          <div><h3>Calculator</h3><p>Multiply or divide two numbers.</p></div>
-          <a class="button primary" href="demo/calculator.html">Open demo</a>
-        </article>
-        <article class="demo-row">
-          <div class="exercise-graphic date-graphic" aria-hidden="true"><span>1 – 6 Dec</span><strong>5<span>days</span></strong></div>
-          <div><h3>Date difference</h3><p>Compare two pairs of dates.</p></div>
-          <a class="button primary" href="demo/date-difference.html">Open demo</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="stack-section" id="stack" aria-labelledby="stack-title">
-      <div class="section-heading"><div><h2 id="stack-title">What I work with</h2></div></div>
-      <div class="stack-grid">
-        <div><h3>Frontend</h3><p>HTML, CSS, JavaScript, Tailwind CSS, Alpine.js</p></div>
-        <div><h3>Backend</h3><p>PHP, Laravel, Blade</p></div>
-        <div><h3>Data &amp; workflow</h3><p>MySQL, MariaDB, Git, GitHub Actions</p></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="container footer">
-    <div><a href="./" class="brand" aria-label="Raffa, home">raffa<span>.</span></a><p>Software engineering student &amp; web developer</p></div>
-    <a class="text-link" href="https://github.com/RapssSukyy">GitHub profile <span aria-hidden="true">↗</span></a>
-  </footer>
-</body>
-</html>
+</body></html>
